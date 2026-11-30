@@ -373,7 +373,13 @@ function mbf_contrast_pairs( array $p ): array {
 		[ __( 'Form errors on Primary', 'mbf-blank' ), mbf_mix( $error, 20, $p['base'] ), $p['primary'], 4.5, 'primary' ],
 		// Hero photo, worst case: a pure white photo under the veil (--hero-veil, hero.css). The finder's glass only darkens this further.
 		[ __( 'Accent text over a hero photo on Secondary', 'mbf-blank' ), $p['accent'], $veil( $p['secondary'], 80 ), 4.5, 'secondary' ],
-		[ __( 'Text over a hero photo on Primary', 'mbf-blank' ), $p['base'], $veil( $p['primary'], 88 ), 4.5, 'primary' ]
+		[ __( 'Text over a hero photo on Primary', 'mbf-blank' ), $p['base'], $veil( $p['primary'], 88 ), 4.5, 'primary' ],
+		// CTA band, "Doodles" look (cta-band-doodles.php): text on `bg-muted/40`, which tints the
+		// ground by about 2.4% of its text colour. Measured at 3%, the worse side.
+		[ __( 'Muted text on a Doodles CTA panel on Base', 'mbf-blank' ), $muted, mbf_mix( $text, 3, $p['base'] ), 4.5, 'contrast' ],
+		[ __( 'Muted text on a Doodles CTA panel on Tertiary', 'mbf-blank' ), $muted, mbf_mix( $text, 3, $p['tertiary'] ), 4.5, 'contrast' ],
+		[ __( 'Muted text on a Doodles CTA panel on Secondary', 'mbf-blank' ), mbf_mix( $p['base'], 80, $p['secondary'] ), mbf_mix( $p['base'], 3, $p['secondary'] ), 4.5, 'secondary' ],
+		[ __( 'Muted text on a Doodles CTA panel on Primary', 'mbf-blank' ), mbf_mix( $p['base'], 90, $p['primary'] ), mbf_mix( $p['base'], 3, $p['primary'] ), 4.5, 'primary' ]
 	);
 
 	return $pairs;

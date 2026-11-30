@@ -15,3 +15,38 @@
 }
 
 .mbf-cta-band__text { display: grid; gap: var(--cta-band-text-gap); max-inline-size: var(--cta-band-measure); }
+
+/* --- "Doodles" look: shadcnblocks cta59 used directly (template-parts/blocks/cta-band-doodles.php) ---
+   Its layout is Tailwind utilities in the markup; this file holds only what cta59 did in React. */
+.mbf-cta-band--doodles {
+	/* shadcn's base rule gives every border --border. A decorative edge, so no 3:1 needed. */
+	--color-border: color-mix(in oklch, var(--section-text) 18%, var(--section-bg));
+}
+
+/* cta59's buttons: `h-12 rounded-full px-6 text-base`, as dials (button.css). */
+.mbf-cta-band--doodles .mbf-button {
+	--button-radius: 999px;
+	--button-pad-x: 1.5rem;
+	--button-font-size: 1rem;
+	min-block-size: 3rem;
+}
+
+/* cta59's arrow after the first button's label (Phosphor ArrowRight, size-4). Decorative. */
+.mbf-cta-band--doodles .mbf-button:not(.mbf-button--secondary)::after {
+	content: "";
+	inline-size: 1rem;
+	block-size: 1rem;
+	background: currentColor;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='16' d='M40 128h176M144 56l72 72-72 72'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Motion's drift: y 0 → -drift → 0 and x 0 → drift/3 → 0, over 6s + delay, after delay. */
+@media (prefers-reduced-motion: no-preference) {
+	.mbf-cta-band__doodle {
+		animation: mbf-doodle-drift calc(6s + var(--doodle-delay)) ease-in-out var(--doodle-delay) infinite;
+	}
+}
+
+@keyframes mbf-doodle-drift {
+	50% { translate: calc(var(--doodle-drift) / 3) calc(var(--doodle-drift) * -1); }
+}

@@ -43,6 +43,15 @@
   --color-surface:    var(--color-base);
   --color-border:     color-mix(in oklch, var(--color-contrast) 45%, var(--color-base)); /* ≈#858c9d: 3.36:1 base, 3.05:1 tertiary (meaningful lines) */
 
+  /* --- colour: shadcn role aliases (docs/16, 2026-11-30) ------------------- */
+  /* Only for a shadcnblocks/ReUI block used directly in a partial; nothing else reads them.
+     shadcn's `primary` and `border` are already ours. These are the light-ground values:
+     .mbf-section re-points them at its ground (section.css). */
+  --color-background:       var(--color-surface);
+  --color-foreground:       var(--color-heading);
+  --color-muted:            color-mix(in oklch, var(--color-contrast) 6%, var(--color-base)); /* a fill, never text */
+  --color-muted-foreground: var(--color-text-muted);
+
   /* Fluid cqi steps run from a 360px container to 1280px (= --wrap), so each
      reaches its max at the cap. Formula: docs/01-tokens.md. */
 

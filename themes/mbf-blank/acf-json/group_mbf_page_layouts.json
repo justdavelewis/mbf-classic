@@ -1081,6 +1081,31 @@
                             "endpoint": 0
                         },
                         {
+                            "key": "field_mbf_cta_band_look",
+                            "label": "Look",
+                            "name": "look",
+                            "type": "select",
+                            "instructions": "Standard: text beside the buttons. Doodles: centred in a rounded panel with four hand-drawn doodles (shadcnblocks cta59).",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "standard": "Standard",
+                                "doodles": "Doodles"
+                            },
+                            "default_value": "standard",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": ""
+                        },
+                        {
                             "key": "field_mbf_cta_band_controls",
                             "label": "Section controls",
                             "name": "controls",

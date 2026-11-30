@@ -28,6 +28,15 @@
 	padding: var(--section-pad-y) var(--section-pad-x);
 }
 
+/* shadcn's role names follow the ground (tokens.css, docs/16), resolved against each
+   section's own family. */
+.mbf-section {
+	--color-background: var(--section-bg);
+	--color-foreground: var(--section-heading);
+	--color-muted: color-mix(in oklch, var(--section-text) 6%, var(--section-bg));
+	--color-muted-foreground: var(--section-muted);
+}
+
 /* The container lives here, not on the full-bleed section (§2), so cqi resolves to the cap. */
 .mbf-section__inner {
 	container-type: inline-size;

@@ -12,7 +12,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$mbf_a       = wp_parse_args( $args, [ 'buttons' => [], 'phone_fallback' => false ] );
+$mbf_a       = wp_parse_args( $args, [ 'buttons' => [], 'phone_fallback' => false, 'class' => '' ] );
 $mbf_buttons = array_values( array_filter( array_map( 'mbf_link', mbf_rows( $mbf_a['buttons'] ) ) ) );
 $mbf_phone   = $mbf_a['phone_fallback'] ? (string) mbf_setting( 'phone' ) : '';
 
@@ -29,7 +29,7 @@ if ( ! $mbf_buttons ) {
 	return;
 }
 ?>
-<div class="mbf-buttons">
+<div class="<?php echo esc_attr( trim( 'mbf-buttons ' . $mbf_a['class'] ) ); ?>">
 	<?php foreach ( $mbf_buttons as $mbf_i => $mbf_button ) : ?>
 		<a
 			class="mbf-button<?php echo $mbf_i ? ' mbf-button--secondary' : ''; ?>"

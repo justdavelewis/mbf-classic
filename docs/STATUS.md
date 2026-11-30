@@ -109,6 +109,20 @@
 
 ---
 
+## 2026-11-30 — The CTA band's "Doodles" look (shared with `mbf-block`)
+
+Built in `mbf-block` (its STATUS has the full entry) and copied here, because the CTA band's
+partial is shared (David, 2026-11-30: *"Both starters"*). Branch `cta-band-shadcn`:
+- A **Look** field on the `cta_band` layout (`field_mbf_cta_band_look`: Standard, the
+  default, or Doodles). With Standard nothing changes.
+- `template-parts/blocks/cta-band-doodles.php`: shadcnblocks `cta59` used directly (standards
+  docs/16 draft, branch `shadcn-reui-on-sites`). `cta-buttons.php` takes an optional `class`.
+- shadcn's role aliases in `tokens.css`, re-pointed on `.mbf-section` in `section.css`.
+- Four Doodles panel pairs in `mbf_contrast_pairs()` (`inc/style-settings.php`).
+
+**Verified here:** `npm run build` and `php -l` only. **Not verified:** rendered on this site.
+The uncommitted `gallery.css` edit (2026-11-18) is still separate and not in this commit.
+
 ## 2026-11-11 — In line with the standards' 2026-11-11 changes
 
 David: *"I've made several changes to the site standards now, i want to bring this in line with

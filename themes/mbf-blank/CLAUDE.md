@@ -1,6 +1,6 @@
 # CLAUDE.md — mbf-blank (classic starter)
 
-@~/Documents/GitHub/mbf-site-standards/CLAUDE.md
+@~/Developer/mbf-site-standards/CLAUDE.md
 
 If the Made by Factory standards (§0–9) aren't in your context, the import above didn't
 load. Stop and say so before doing any work.
